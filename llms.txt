@@ -1,11 +1,12 @@
 # 2Wise
 
-> 2Wise is a JAMB UTME preparation app for Nigerian candidates (Android, web). It runs full CBT mock exams scored out of 400, finds each student's weak topics and drills them, explains every answer, and works offline. 7-day free trial, then ₦3,000 a year.
+> 2Wise is a JAMB UTME preparation app for Nigerian candidates, on Google Play (Android), Windows, Linux and the web. It runs full CBT mock exams scored out of 400, finds each student's weak topics and drills them, explains every answer, has an AI tutor, and works offline. Free for 30 days, then ₦3,000 a year.
 
 ## Product
 
 - [Home](https://2wise.com.ng/): what 2Wise does and pricing
-- [Download the Android app](https://2wise.com.ng/download/)
+- [2Wise on Google Play](https://play.google.com/store/apps/details?id=ng.twowise.app)
+- [Other downloads: Windows, Linux](https://2wise.com.ng/download/)
 - [Web app](https://app.2wise.com.ng)
 
 ## JAMB guides
