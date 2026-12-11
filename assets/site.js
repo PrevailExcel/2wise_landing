@@ -56,6 +56,13 @@
     var a = e.target.closest && e.target.closest('a[href]')
     if (!a) return
     var h = a.getAttribute('href') || ''
+    // Google Play: the main way in.
+    if (/play\.google\.com\/store\/apps\/details\?id=ng\.twowise\.app/.test(h)) {
+      var spot = a.getAttribute('data-play') || 'page'
+      if (window.fbq) window.fbq('track', 'Lead', { content_name: 'play_' + spot })
+      if (window.gtag) window.gtag('event', 'play_store_click', { location: spot })
+      return
+    }
     // A real installer download (.apk, .exe, .deb, .AppImage) from the download page.
     var dl = h.match(/^\/download\/[^?#]+\.(apk|exe|msi|deb|AppImage)(\?|$)/i)
     if (dl) {
@@ -78,6 +85,7 @@
   // from /download/downloads.json (written by release/update-downloads.py);
   // a platform with no file yet falls back to the web app, never a dead link.
   var APP = 'https://app.2wise.com.ng'
+  var PLAY = 'https://play.google.com/store/apps/details?id=ng.twowise.app'
   var ua = navigator.userAgent
   var isIpadOS = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1
   var OS = /Android/i.test(ua) ? 'android'
@@ -107,6 +115,13 @@
     document.querySelectorAll('[data-get]').forEach(function (a) {
       var mode = a.getAttribute('data-get') // long | short | keep
       var lbl = a.querySelector('.lbl')
+      // Android visitors go to Google Play, not the website APK.
+      if (OS === 'android' && mode !== 'keep') {
+        a.href = PLAY + '&referrer=' + encodeURIComponent('utm_source=website&utm_medium=' + (mode || 'cta'))
+        a.setAttribute('data-play', mode || 'cta')
+        if (lbl) lbl.innerHTML = ico(me.icon) + ' ' + (mode === 'short' ? 'Get the app' : 'Get it on Google Play')
+        return
+      }
       if (hasApp) {
         a.href = '/download/?get=' + OS
         if (lbl && mode !== 'keep') lbl.innerHTML = ico(me.icon) + ' ' + (mode === 'short' ? me.short : me.get)
