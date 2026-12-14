@@ -25,6 +25,16 @@
       "source": "/blog/study-smarter-not-longer/",
       "destination": "/blog/why-students-who-read-for-six-hours-can-score-lower-than-students-who-study-for-two/",
       "statusCode": 301
+    },
+    {
+      "source": "/blog/the-lekki-headmaster-jamb-guide",
+      "destination": "/blog/wounds-to-wings-jamb-2027-novel/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/the-lekki-headmaster-jamb-guide/",
+      "destination": "/blog/wounds-to-wings-jamb-2027-novel/",
+      "statusCode": 301
     }
   ],
   "headers": [
