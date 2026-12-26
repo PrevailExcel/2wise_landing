@@ -216,6 +216,57 @@
     .catch(function () { return null })
     .then(function (m) { applyCtas(m); applyDownloadPage(m) })
 
+  // Scored quiz: turns a plain question list into tap-to-answer. Without JS the
+  // questions and answers are still on the page.
+  document.querySelectorAll('[data-quiz]').forEach(function (quiz) {
+    var qs = quiz.querySelectorAll('.pq'), done = 0, right = 0
+    var score = quiz.querySelector('.quiz-score'), end = quiz.querySelector('.quiz-end')
+    quiz.classList.add('quiz-on')
+    qs.forEach(function (q) {
+      var ans = +q.getAttribute('data-a'), btns = []
+      q.querySelectorAll('.pq-o li').forEach(function (li, i) {
+        var b = document.createElement('button'); b.type = 'button'
+        var k = document.createElement('b'); k.textContent = 'ABCD'[i]
+        var t = document.createElement('span'); t.textContent = li.textContent
+        b.appendChild(k); b.appendChild(t); li.textContent = ''; li.appendChild(b); btns.push(b)
+        b.addEventListener('click', function () {
+          if (q.classList.contains('done')) return
+          q.classList.add('done'); done++; if (i === ans) right++; else b.classList.add('no')
+          btns[ans].classList.add('ok'); btns.forEach(function (x) { x.disabled = true })
+          q.querySelector('details').open = true
+          score.hidden = false; score.textContent = right + ' right out of ' + done
+          if (done === 1 && window.gtag) window.gtag('event', 'quiz_start')
+          if (done === qs.length) {
+            end.hidden = false
+            end.querySelector('strong').textContent = right + ' / ' + qs.length
+            end.querySelector('p').textContent = right >= 34 ? 'You know this book. Now test the rest of your JAMB subjects.' : right >= 24 ? 'Good. Re-read the chapters behind the ones you missed.' : 'Read the novel again, then come back and beat this score.'
+            if (window.gtag) window.gtag('event', 'quiz_complete', { score: right })
+          }
+        })
+      })
+    })
+  })
+
+  // Android readers on guide pages get one install bar once they start reading.
+  if (OS === 'android' && document.querySelector('.post-grid') && !/google-play/.test(location.pathname)) {
+    var hid = false
+    try { hid = !!sessionStorage.getItem('2wise.bar') } catch (e) { /* private mode */ }
+    var showBar = function () {
+      if (hid || window.scrollY < 500) return
+      window.removeEventListener('scroll', showBar)
+      var bar = document.createElement('div'); bar.className = 'install-bar'
+      bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', 'Get the 2Wise app')
+      bar.innerHTML = '<img src="/logo-64.png" width="40" height="40" alt=""><div><b>2Wise JAMB CBT</b>7 days of Premium free</div><a class="btn btn-green btn-sm" data-play="install_bar" rel="noopener">Install</a><button type="button" aria-label="Close">\u00d7</button>'
+      bar.querySelector('a').href = playUrl('install_bar')
+      bar.querySelector('button').addEventListener('click', function () {
+        bar.remove(); document.body.classList.remove('has-install-bar')
+        try { sessionStorage.setItem('2wise.bar', '1') } catch (e) { /* private mode */ }
+      })
+      document.body.appendChild(bar); document.body.classList.add('has-install-bar')
+    }
+    window.addEventListener('scroll', showBar, { passive: true })
+  }
+
   // Target-score planner: a starting plan. The app re-plans after the first mock.
   var range = document.getElementById('target')
   if (range) {
