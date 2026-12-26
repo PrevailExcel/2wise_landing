@@ -580,3 +580,30 @@ a.pill:hover { border-color: var(--navy); }
 .btn-play .pl-t span, .btn-play .pl-t small { color: #fff; }
 .mid-cta .btn-play .pl-t span { font-size: 18px; }
 .aside-cta .btn-play { justify-content: center; }
+
+/* ---- Scored quiz ---- */
+.prose .quiz-on ol.pq-o { list-style: none; padding: 0; display: grid; gap: 8px; counter-reset: o; }
+.prose .quiz-on ol.pq-o li { margin: 0; }
+.pq { scroll-margin-top: 100px; }
+.quiz-on .pq-o button { width: 100%; text-align: left; font: 500 1rem/1.4 var(--body); color: var(--text); background: var(--cream); border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 14px; cursor: pointer; display: flex; gap: 10px; }
+.quiz-on .pq-o button b { color: var(--navy-3); }
+.quiz-on .pq-o button:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+.quiz-on .pq-o button:disabled { cursor: default; opacity: 1; }
+.quiz-on .pq-o button.ok { background: var(--green-soft); border-color: var(--green-dark); font-weight: 700; }
+.quiz-on .pq-o button.no { background: var(--red-soft); border-color: #C62828; }
+.quiz-on .pq:not(.done) details { display: none; }
+.quiz .quiz-score { position: sticky; top: 58px; z-index: 5; margin: 0 -16px 14px; background: var(--navy); color: #fff; font-weight: 700; font-size: .85rem; line-height: 1.4; padding: 6px 16px; text-align: center; }
+.quiz .quiz-score[hidden], .quiz .quiz-end[hidden] { display: none; }
+.quiz-end { background: var(--navy); color: #fff; border-radius: 16px; padding: 20px; margin: 16px 0; }
+.quiz-end strong { font: 800 1.6rem var(--display); color: var(--green); }
+.quiz-end p { margin: 6px 0 14px; }
+
+/* ---- Android install bar on guides ---- */
+.install-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: var(--white); border-top: 1px solid var(--line); box-shadow: 0 -8px 24px rgba(10,15,44,.12); padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 10px; }
+.install-bar img { border-radius: 10px; flex-shrink: 0; }
+.install-bar div { flex: 1; min-width: 0; font-size: .82rem; line-height: 1.3; color: var(--muted); }
+.install-bar div b { display: block; color: var(--navy); font-size: .95rem; }
+.install-bar button { border: 0; background: none; color: var(--muted); font-size: 24px; line-height: 1; width: 40px; height: 44px; cursor: pointer; flex-shrink: 0; }
+body.has-install-bar { padding-bottom: 76px; }
+.prose .tbl.fit table { min-width: 0; width: 100%; }
+.prose .tbl.fit th, .prose .tbl.fit td { white-space: normal; }
